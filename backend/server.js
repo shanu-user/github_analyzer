@@ -1,8 +1,14 @@
 const express = require("express");
 const cors = require("cors");
+const dotenv = require("dotenv");
+
+
 
 const app = express();
 const PORT = process.env.PORT || 3001;
+dotenv.config()
+
+
 
 // GitHub API base URL
 const GITHUB_API = "https://api.github.com";
@@ -21,6 +27,7 @@ function getHeaders() {
   // Optional: set GITHUB_TOKEN in your environment to get 5000 req/hr instead of 60
   if (process.env.GITHUB_TOKEN) {
     headers["Authorization"] = `Bearer ${process.env.GITHUB_TOKEN}`;
+    console.log("Got token");
   }
   return headers;
 }
