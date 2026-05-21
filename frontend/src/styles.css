@@ -1,0 +1,181 @@
+/* =============================================
+   GitHub Analyzer — Global Styles
+   Dark developer theme with teal/cyan accents
+   ============================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0d1117;
+  --bg-card: #161b22;
+  --bg-muted: #21262d;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --primary: #2dd4bf;
+  --primary-dark: #0d9488;
+  --green: #3fb950;
+  --red: #f85149;
+  --purple: #a371f7;
+  --yellow: #e3b341;
+  --blue: #58a6ff;
+  --radius: 6px;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---- Layout ---- */
+.container { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+
+/* ---- Card ---- */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.card-header {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.card-body { padding: 20px; }
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s, opacity 0.15s;
+}
+.btn-primary { background: var(--primary); color: #0d2320; }
+.btn-primary:hover { background: var(--primary-dark); }
+
+/* ---- Input ---- */
+.input {
+  width: 100%;
+  padding: 8px 12px 8px 36px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input:focus { border-color: var(--primary); }
+.input::placeholder { color: var(--text-muted); }
+
+/* ---- Badge ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  cursor: default;
+}
+.badge-primary { background: rgba(45,212,191,0.1); color: var(--primary); border-color: rgba(45,212,191,0.3); }
+.badge-green { background: rgba(63,185,80,0.1); color: var(--green); border-color: rgba(63,185,80,0.3); }
+.badge-red { background: rgba(248,81,73,0.1); color: var(--red); border-color: rgba(248,81,73,0.3); }
+.badge-purple { background: rgba(163,113,247,0.1); color: var(--purple); border-color: rgba(163,113,247,0.3); }
+.badge-yellow { background: rgba(227,179,65,0.1); color: var(--yellow); border-color: rgba(227,179,65,0.3); }
+.badge.clickable { cursor: pointer; transition: background 0.15s; }
+.badge.clickable:hover { background: var(--primary); color: #0d2320; border-color: var(--primary); }
+
+/* ---- Tabs ---- */
+.tabs { display: flex; gap: 4px; }
+.tab {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--text-muted);
+  transition: all 0.15s;
+}
+.tab.active {
+  background: var(--bg-muted);
+  border-color: var(--border);
+  color: var(--text);
+}
+.tab:hover:not(.active) { color: var(--text); }
+
+/* ---- Progress bar ---- */
+.progress-bar { background: var(--bg-muted); border-radius: 4px; height: 6px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); border-radius: 4px; transition: width 0.4s; }
+
+/* ---- Scroll area ---- */
+.scroll-area { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.scroll-area::-webkit-scrollbar { width: 4px; }
+.scroll-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* ---- Loading skeleton ---- */
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.skeleton { background: var(--bg-muted); border-radius: var(--radius); animation: pulse 1.5s ease-in-out infinite; }
+
+/* ---- Fade-in animation ---- */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeInUp 0.4s ease forwards; }
+
+/* ---- Spinning loader ---- */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 3s linear infinite; }
+
+/* ---- Grid helpers ---- */
+.grid { display: grid; gap: 20px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1024px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .grid-2, .grid-4 { grid-template-columns: 1fr; } }
+
+/* ---- Recharts tooltip override ---- */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  color: var(--text) !important;
+  font-size: 12px !important;
+}
